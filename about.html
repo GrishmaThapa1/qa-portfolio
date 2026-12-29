@@ -1,26 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn about my background, education, and journey toward software quality assurance.">
+    <meta name="description" content="Learn more about Grishma Khulal Thapa, her education, journey into Software Quality Assurance, and passion for software quality.">
+    <title>About Me | Grishma Khulal Thapa</title>
 
-    <title>About Me | Software QA Tester</title>
-
+    <link rel="preload" as="image" href="images/my-photo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        :root {
-            --navy: #102e63;
-            --blue: #2477f3;
-            --text: #536987;
-            --muted: #7185a2;
-            --line: #dce9fa;
-            --green: #159b78;
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -33,161 +23,136 @@
         }
 
         body {
+            width: 100%;
+            overflow-x: hidden;
             font-family: "Segoe UI", Arial, sans-serif;
             background: #fff;
-            color: var(--navy);
+            color: #172b4d;
             line-height: 1.7;
-            overflow-x: hidden;
         }
 
-        body.menu-open {
-            overflow: hidden;
-        }
+        body.menu-open { overflow: hidden; }
+        a { text-decoration: none; }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        .container,
-        .footer-container {
-            width: min(1160px, 90%);
-            margin: auto;
-        }
-
-        /* Navigation */
-
+        /* Navbar */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, .97);
-            border-bottom: 1px solid #e5edf8;
-            backdrop-filter: blur(12px);
+            background: #fff;
+            border-bottom: 1px solid #e5eaf2;
         }
 
         .navbar {
-            width: min(1200px, 92%);
-            min-height: 76px;
-            margin: auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
+            width: min(1200px, 92%);
+            min-height: 82px;
+            margin: auto;
+            gap: 20px;
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--navy);
-            font-size: 22px;
+            flex-shrink: 0;
+            color: #172b4d;
+            font-size: 23px;
             font-weight: 800;
             white-space: nowrap;
         }
 
         .logo-highlight,
-        .mobile-nav-title span {
-            color: var(--blue);
+        .mobile-menu-title span {
+            color: #2477e8;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 22px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
             list-style: none;
         }
 
         .nav-links a {
-            padding: 10px 0;
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 650;
-            transition: color .2s;
+            padding: 8px 0;
+            color: #53627a;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color .3s;
         }
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--blue);
+            color: #2477e8;
         }
 
         .nav-links a.active {
-            border-bottom: 2px solid var(--blue);
+            border-bottom: 2px solid #2477e8;
         }
 
+        /* Mobile Menu */
         .menu-toggle {
             display: none;
-            width: 43px;
-            height: 43px;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: #f5f9ff;
-            color: var(--navy);
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e1e8f2;
+            border-radius: 9px;
+            background: #fff;
+            color: #172b4d;
             font-size: 20px;
             cursor: pointer;
         }
 
-        /* Mobile navigation */
-
-        .nav-overlay {
+        .menu-overlay {
             position: fixed;
             inset: 0;
             z-index: 1100;
-            background: rgba(12, 28, 52, .48);
+            background: rgba(15,30,55,.45);
             opacity: 0;
             visibility: hidden;
             transition: .3s;
         }
 
-        .nav-overlay.show {
+        .menu-overlay.show {
             opacity: 1;
             visibility: visible;
         }
 
-        .mobile-nav {
+        .mobile-menu {
             position: fixed;
             top: 0;
             right: 0;
             z-index: 1200;
             display: flex;
             flex-direction: column;
-            width: min(330px, 85%);
+            width: min(320px, 85%);
             height: 100vh;
             height: 100dvh;
             padding: 25px 22px;
-            overflow-y: auto;
             background: #fff;
-            box-shadow: -10px 0 35px rgba(16, 46, 99, .13);
-            transform: translateX(105%);
-            visibility: hidden;
-            transition: transform .3s ease, visibility .3s ease;
+            box-shadow: -8px 0 30px rgba(0,0,0,.08);
+            transform: translateX(100%);
+            transition: transform .3s;
         }
 
-        .mobile-nav.open {
+        .mobile-menu.open {
             transform: translateX(0);
-            visibility: visible;
         }
 
-        .mobile-nav-header {
+        .mobile-menu-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding-bottom: 22px;
-            border-bottom: 1px solid #e5edf8;
+            border-bottom: 1px solid #e5eaf2;
         }
 
-        .mobile-nav-title {
+        .mobile-menu-title {
+            color: #172b4d;
             font-size: 19px;
             font-weight: 800;
         }
@@ -195,11 +160,11 @@
         .menu-close {
             width: 38px;
             height: 38px;
-            border: 0;
-            border-radius: 9px;
-            background: #f0f5fc;
-            color: var(--navy);
-            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5fb;
+            color: #172b4d;
+            font-size: 19px;
             cursor: pointer;
         }
 
@@ -207,563 +172,290 @@
             display: flex;
             flex-direction: column;
             gap: 7px;
-            padding-top: 23px;
+            padding-top: 24px;
             list-style: none;
         }
 
         .mobile-nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 13px;
+            display: block;
             padding: 12px 14px;
-            border-radius: 9px;
-            color: var(--text);
-            font-size: 14px;
-            font-weight: 650;
-            transition: .2s;
-        }
-
-        .mobile-nav-links a i {
-            width: 20px;
-            text-align: center;
+            border-radius: 8px;
+            color: #53627a;
+            font-size: 15px;
+            font-weight: 600;
+            transition: .3s;
         }
 
         .mobile-nav-links a:hover,
         .mobile-nav-links a.active {
             background: #edf4ff;
-            color: var(--blue);
+            color: #2477e8;
         }
 
-        .mobile-nav-footer {
-            margin-top: auto;
-            padding-top: 22px;
-            border-top: 1px solid #e5edf8;
-            color: var(--muted);
-            font-size: 12px;
-            text-align: center;
-        }
-
-        /* Shared labels */
-
-        .eyebrow,
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 7px 13px;
-            border-radius: 30px;
-            background: #e5f0ff;
-            color: var(--blue);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        /* Hero */
-
+        /* About Hero */
         .about-hero {
-            position: relative;
-            overflow: hidden;
-            padding: 68px 0 62px;
-            background: linear-gradient(120deg, #edf5ff, #fff 56%, #edf6ff);
+            padding: 65px 0 40px;
+            background: linear-gradient(
+                120deg,
+                #eaf2ff 0%,
+                #ffffff 55%,
+                #f1f5fb 100%
+            );
         }
 
-        .about-hero::before,
-        .about-hero::after {
-            position: absolute;
-            content: "";
-            border-radius: 50%;
-            background: rgba(190, 218, 255, .22);
-            pointer-events: none;
-        }
-
-        .about-hero::before {
-            top: -230px;
-            left: -120px;
-            width: 360px;
-            height: 360px;
-        }
-
-        .about-hero::after {
-            right: -100px;
-            bottom: -320px;
-            width: 420px;
-            height: 420px;
-        }
-
-        .hero-layout {
-            position: relative;
-            z-index: 1;
+        .about-container {
             display: grid;
-            grid-template-columns: 1.1fr .9fr;
+            grid-template-columns: .8fr 1.2fr;
             align-items: center;
-            gap: 45px;
+            width: min(1120px, 90%);
+            margin: auto;
+            gap: 65px;
         }
 
-        .hero-copy h1 {
-            margin: 20px 0 18px;
-            color: var(--navy);
-            font-size: clamp(35px, 4vw, 50px);
-            line-height: 1.16;
-            letter-spacing: -1.3px;
-        }
-
-        .hero-copy h1 span,
-        .section-intro h2 span,
-        .section-heading h2 span {
-            color: var(--blue);
-        }
-
-        .hero-copy > p {
-            max-width: 610px;
-            margin-bottom: 23px;
-            color: var(--text);
-            font-size: 15px;
-            line-height: 1.85;
-        }
-
-        .hero-note {
+        .about-image {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 4px;
-        }
-
-        .hero-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 8px 16px 8px 9px;
-            border: 1px solid #d8e8ff;
-            border-radius: 30px;
-            background: #fff;
-            box-shadow: 0 6px 16px rgba(36, 75, 123, .07);
-            color: var(--navy);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .hero-chip i {
-            display: grid;
-            place-items: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #dcf6ed;
-            color: var(--green);
-            font-size: 12px;
-        }
-
-        .hero-visual {
-            display: flex;
-            align-items: center;
             justify-content: center;
         }
 
-        .profile-card {
-            width: min(100%, 280px);
-            padding: 10px;
-            border: 1px solid var(--line);
-            border-radius: 19px;
+        .photo-frame {
+            width: min(100%, 350px);
+            aspect-ratio: 4 / 5;
+            padding: 12px;
+            border: 1px solid #dbe7f8;
+            border-radius: 24px;
             background: #fff;
-            box-shadow: 0 20px 45px rgba(36, 75, 123, .12);
+            box-shadow: 0 20px 55px rgba(30,75,130,.12);
         }
 
-        .profile-card img {
+        .photo-frame img {
+            display: block;
             width: 100%;
-            height: 330px;
-            border-radius: 12px;
+            height: 100%;
+            border-radius: 16px;
             object-fit: cover;
             object-position: center;
         }
 
-        .profile-caption {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 3px 2px;
-            color: var(--navy);
-            font-size: 11px;
-            font-weight: 750;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #17ad83;
-        }
-
-        /* Journey */
-
-        .journey-section {
-            padding: 62px 0;
-        }
-
-        .journey-layout {
-            display: grid;
-            grid-template-columns: .65fr 1.35fr;
-            align-items: center;
-            gap: 42px;
-        }
-
-        .section-intro h2 {
-            margin: 17px 0 15px;
-            color: var(--navy);
-            font-size: clamp(28px, 3.2vw, 37px);
+        .about-content h1 {
+            margin-bottom: 22px;
+            color: #172b4d;
+            font-size: clamp(32px, 4vw, 46px);
             line-height: 1.2;
-            letter-spacing: -.7px;
+            letter-spacing: -1px;
         }
 
-        .section-intro p {
-            color: var(--muted);
-            font-size: 14px;
+        .about-content h1 span {
+            color: #2477e8;
         }
 
-        .journey-card {
-            display: grid;
-            grid-template-columns: 105px 1fr;
-            align-items: stretch;
-            gap: 24px;
-            padding: 28px;
-            border: 1px solid #e3eefb;
-            border-radius: 17px;
-            background: linear-gradient(135deg, #f1f8ff, #f8fbff);
+        .about-content p {
+            margin-bottom: 15px;
+            color: #53627a;
+            font-size: 15px;
+            line-height: 1.9;
         }
 
-        .journey-visual {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 8px 20px 0 0;
-            border-right: 1px solid #dbe8f8;
+        .about-content p strong {
+            color: #172b4d;
         }
 
-        .journey-icon,
-        .journey-check {
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
+        /* General Sections */
+        .section {
+            padding: 45px 0 75px;
         }
 
-        .journey-icon {
-            width: 66px;
-            height: 66px;
-            background: var(--blue);
-            color: #fff;
-            font-size: 26px;
-            box-shadow: 0 0 0 10px #e0eeff;
-        }
-
-        .journey-line {
-            width: 2px;
-            height: 34px;
-            margin: 12px 0;
-            background: #8bbaff;
-        }
-
-        .journey-check {
-            width: 38px;
-            height: 38px;
-            background: var(--green);
-            color: #fff;
-            box-shadow: 0 0 0 7px #dcf6ed;
-        }
-
-        .journey-kicker {
-            color: var(--blue);
-            font-size: 10px;
-            font-weight: 850;
-            letter-spacing: 1px;
-        }
-
-        .journey-content h3 {
-            margin: 5px 0 12px;
-            font-size: 21px;
-            line-height: 1.35;
-        }
-
-        .journey-content p {
-            margin-bottom: 10px;
-            color: var(--text);
-            font-size: 13px;
-        }
-
-        .journey-highlights {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 17px;
-            margin-top: 17px;
-        }
-
-        .journey-highlights span {
-            color: #405879;
-            font-size: 11px;
-            font-weight: 650;
-        }
-
-        .journey-highlights i {
-            margin-right: 5px;
-            color: var(--green);
-        }
-
-        /* Education, skills and interests */
-
-        .about-details {
-            padding: 60px 0;
-            background: #f7faff;
+        .section-container {
+            width: min(1120px, 90%);
+            margin: auto;
         }
 
         .section-heading {
-            margin-bottom: 29px;
+            margin-bottom: 38px;
             text-align: center;
         }
 
         .section-heading h2 {
-            margin: 13px 0 6px;
-            color: var(--navy);
-            font-size: clamp(27px, 3vw, 34px);
-            line-height: 1.25;
+            margin-bottom: 10px;
+            color: #172b4d;
+            font-size: 32px;
+            line-height: 1.3;
         }
 
-        .section-heading > p {
-            max-width: 560px;
+        .section-heading h2 span {
+            color: #2477e8;
+        }
+
+        .section-heading p {
+            max-width: 650px;
             margin: auto;
-            color: var(--muted);
-            font-size: 13px;
+            color: #64748b;
+            font-size: 15px;
         }
 
-        .about-grid {
+        /* Education */
+        .education-section {
+            background: linear-gradient(
+                180deg,
+                #f1f5f9 0%,
+                #ffffff 100%
+            );
+        }
+
+        .education-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 17px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
         }
 
-        .about-card {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            padding: 22px 19px 18px;
-            border: 1px solid #dfebfa;
-            border-radius: 13px;
-            background: #fff;
-            box-shadow: 0 7px 22px rgba(32, 62, 104, .04);
-            transition: transform .25s, box-shadow .25s;
-        }
-
-        .about-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 30px rgba(32, 62, 104, .08);
-        }
-
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .about-icon {
-            display: grid;
-            place-items: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            font-size: 21px;
-        }
-
-        .education-icon { color: #2477e8; background: #e4efff; }
-        .testing-icon { color: #159b78; background: #dff7ef; }
-        .problem-icon { color: #b77b11; background: #fff1ce; }
-        .interest-icon { color: #8254d6; background: #eee4ff; }
-
-        .card-number {
-            color: #b7d3ff;
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        .testing-card .card-number { color: #9bdccb; }
-        .problem-card .card-number { color: #f2d39a; }
-        .interest-card .card-number { color: #d2b9ff; }
-
-        .about-card h3 {
-            margin-bottom: 8px;
-            font-size: 17px;
-            line-height: 1.35;
-        }
-
-        .card-description {
-            margin-bottom: 17px;
-            color: var(--muted);
-            font-size: 11.5px;
-            line-height: 1.7;
-        }
-
-        /* Education timeline */
-
-        .education-timeline {
-            margin: 3px 0 18px 4px;
-            padding-left: 14px;
-            border-left: 2px solid #d7e7ff;
-        }
-
-        .timeline-item {
+        .education-card {
             position: relative;
-            margin-bottom: 17px;
+            overflow: hidden;
+            padding: 30px;
+            border: 1px solid #dbe7f8;
+            border-radius: 16px;
+            background: linear-gradient(
+                135deg,
+                #f0f6ff,
+                #ffffff
+            );
+            box-shadow: 0 12px 30px rgba(30,75,130,.07);
+            transition: transform .3s, box-shadow .3s;
         }
 
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline-dot {
+        .education-card::before {
+            content: "";
             position: absolute;
-            top: 5px;
-            left: -20px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--blue);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #2477e8;
         }
 
-        .education-level {
-            color: var(--blue);
-            font-size: 9px;
-            font-weight: 850;
-            letter-spacing: .7px;
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 38px rgba(30,75,130,.12);
         }
 
-        .timeline-content h4 {
-            margin: 4px 0;
-            font-size: 11px;
-            line-height: 1.5;
-        }
-
-        .institution,
-        .education-year {
-            display: block;
-            margin-top: 3px;
-            color: var(--muted);
-            font-size: 10px;
-            line-height: 1.6;
-        }
-
-        .institution i,
-        .education-year i {
-            margin-right: 4px;
-            color: var(--blue);
-        }
-
-        /* Skill and interest lists */
-
-        .skill-list,
-        .feature-list,
-        .interest-list {
-            display: grid;
-            gap: 6px;
-            margin: 1px 0 18px;
-        }
-
-        .skill-list span,
-        .feature-list div,
-        .interest-list div {
+        .card-icon {
             display: flex;
             align-items: center;
-            gap: 9px;
-            padding: 7px 8px;
-            border-radius: 7px;
-            color: #526783;
-            font-size: 10.5px;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            background: #e2edff;
+            color: #2477e8;
+            font-size: 22px;
         }
 
-        .skill-list span {
-            background: #f0faf7;
-            color: #356b61;
+        .education-card h3 {
+            margin-bottom: 8px;
+            color: #172b4d;
+            font-size: 19px;
         }
 
-        .skill-list i {
-            color: var(--green);
-            font-size: 10px;
+        .education-card .institution {
+            margin-bottom: 5px;
+            color: #53627a;
+            font-size: 15px;
+            font-weight: 600;
         }
 
-        .feature-list div { background: #fffaf0; }
-        .interest-list div { background: #f8f4ff; }
+        .education-card .year {
+            color: #2477e8;
+            font-size: 14px;
+            font-weight: 700;
+        }
 
-        .feature-list i,
-        .interest-list i {
+        /* Interests and Skills */
+        .interests-section {
+            background: linear-gradient(
+                135deg,
+                #e8f1ff 0%,
+                #f8faff 55%,
+                #edf4ff 100%
+            );
+        }
+
+        .info-grid {
             display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
 
-        .feature-list i {
-            background: #fff0ca;
-            color: #b77b11;
+        .info-card {
+            padding: 30px 25px;
+            border: 1px solid #dbe7f8;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 12px 30px rgba(30,75,130,.07);
+            transition: transform .3s, box-shadow .3s;
         }
 
-        .interest-list i {
-            background: #eee4ff;
-            color: #8254d6;
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 38px rgba(30,75,130,.12);
         }
 
-        .card-footer {
-            margin-top: auto;
-            padding-top: 13px;
-            border-top: 1px solid #edf2f8;
-            color: #5c7393;
-            font-size: 10.5px;
-            font-weight: 650;
+        .info-card .card-icon {
+            background: #edf4ff;
         }
 
-        .card-footer i {
-            margin-right: 6px;
-            color: var(--blue);
+        .info-card h3 {
+            margin-bottom: 10px;
+            color: #172b4d;
+            font-size: 19px;
         }
 
-        .testing-card .card-footer i { color: var(--green); }
-        .problem-card .card-footer i { color: #b77b11; }
-        .interest-card .card-footer i { color: #8254d6; }
-
-        /* Closing section */
-
-        .quality-closing {
-            padding: 70px 0;
-            border-top: 1px solid #dfedff;
-            background: linear-gradient(110deg, #e5f1ff, #f2f8ff);
+        .info-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
         }
 
-        .closing-content {
-            max-width: 720px;
-            margin: auto;
+        /* Closing Statement */
+        .closing-section {
+            padding: 80px 20px;
+            background: linear-gradient(
+                135deg,
+                #14243e,
+                #1d3b63
+            );
             text-align: center;
         }
 
-        .closing-content h2 {
-            margin-bottom: 14px;
-            color: var(--navy);
-            font-size: clamp(28px, 3.4vw, 40px);
-            line-height: 1.25;
-            letter-spacing: -.7px;
+        .closing-section h2 {
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.3;
         }
 
-        .closing-content p {
-            color: var(--text);
+        .closing-section h2 span {
+            color: #66a5ff;
+        }
+
+        .closing-section p {
+            max-width: 650px;
+            margin: 15px auto 0;
+            color: #c1cde0;
             font-size: 15px;
-            line-height: 1.85;
+            line-height: 1.8;
         }
 
         /* Footer */
-
         .site-footer {
             padding: 38px 0 25px;
             background: #14243e;
             color: #fff;
             text-align: center;
+        }
+
+        .footer-container {
+            width: min(1120px, 90%);
+            margin: auto;
         }
 
         .footer-logo {
@@ -787,7 +479,7 @@
         .footer-divider {
             height: 1px;
             margin: 25px 0 18px;
-            background: rgba(255, 255, 255, .14);
+            background: rgba(255,255,255,.14);
         }
 
         .copyright {
@@ -795,147 +487,96 @@
             font-size: 12px;
         }
 
-        /* Tablet */
-
+        /* Responsive */
         @media (max-width: 1050px) {
-            .hero-layout { gap: 30px; }
-            .profile-card img { height: 300px; }
-
-            .about-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .about-card { padding: 24px; }
-            .card-description { font-size: 13px; }
-
-            .skill-list span,
-            .feature-list div,
-            .interest-list div {
-                font-size: 12px;
-            }
-        }
-
-        /* Mobile navigation */
-
-        @media (max-width: 800px) {
             .navbar {
-                width: 92%;
-                min-height: 70px;
-                padding: 10px 0;
-                gap: 12px;
+                padding: 15px 0;
+                gap: 15px;
             }
 
-            .desktop-nav { display: none; }
+            .nav-links { display: none; }
             .menu-toggle { display: flex; }
+
+            .about-container {
+                gap: 40px;
+            }
         }
 
-        /* Mobile content */
+        @media (max-width: 768px) {
+            .navbar {
+                width: 94%;
+                padding: 13px 0;
+                gap: 10px;
+            }
 
-        @media (max-width: 700px) {
-            .about-hero { padding: 45px 0; }
+            .logo { font-size: 21px; }
 
-            .hero-layout,
-            .journey-layout {
+            .about-hero {
+                padding: 45px 0 25px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                width: 90%;
+                gap: 35px;
+            }
+
+            .about-image {
+                grid-row: 1;
+            }
+
+            .photo-frame {
+                width: min(280px, 85%);
+            }
+
+            .about-content {
+                text-align: center;
+            }
+
+            .about-content h1 {
+                font-size: 34px;
+            }
+
+            .about-content p {
+                font-size: 14px;
+                text-align: left;
+            }
+
+            .section {
+                padding: 35px 0 55px;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .education-grid {
                 grid-template-columns: 1fr;
             }
 
-            .hero-layout { gap: 30px; }
-            .hero-copy h1 { font-size: 36px; letter-spacing: -.7px; }
-            .hero-copy > p { font-size: 14px; }
-            .profile-card img { height: 320px; }
-
-            .journey-section { padding: 48px 0; }
-            .journey-layout { gap: 25px; }
-            .section-intro h2 { font-size: 30px; }
-
-            .journey-card {
+            .info-grid {
                 grid-template-columns: 1fr;
-                padding: 23px 20px;
             }
 
-            .journey-visual {
-                flex-direction: row;
-                justify-content: flex-start;
-                padding: 0 0 17px;
-                border-right: 0;
-                border-bottom: 1px solid #dbe8f8;
+            .closing-section {
+                padding: 60px 20px;
             }
-
-            .journey-line {
-                width: 30px;
-                height: 2px;
-                margin: 0 10px;
-            }
-
-            .journey-icon {
-                width: 52px;
-                height: 52px;
-                font-size: 21px;
-                box-shadow: 0 0 0 6px #e0eeff;
-            }
-
-            .journey-check {
-                width: 32px;
-                height: 32px;
-                box-shadow: 0 0 0 5px #dcf6ed;
-            }
-
-            .about-details { padding: 48px 0 40px; }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .about-card { padding: 23px; }
-            .card-description { font-size: 13px; }
-            .education-level { font-size: 10px; }
-            .timeline-content h4 { font-size: 13px; }
-
-            .institution,
-            .education-year {
-                font-size: 12px;
-            }
-
-            .skill-list {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            .skill-list span {
-                padding: 7px 9px;
-                font-size: 11px;
-            }
-
-            .feature-list div,
-            .interest-list div {
-                font-size: 12px;
-            }
-
-            .quality-closing { padding: 50px 0; }
-            .closing-content p { font-size: 14px; }
         }
 
-        /* Small mobile */
+        @media (max-width: 480px) {
+            .logo { font-size: 20px; }
 
-        @media (max-width: 420px) {
-            .logo { font-size: 19px; }
-            .hero-copy h1 { font-size: 31px; }
-
-            .eyebrow,
-            .section-label {
-                font-size: 10px;
+            .about-content h1 {
+                font-size: 30px;
             }
 
-            .container { width: 92%; }
-        }
+            .education-card,
+            .info-card {
+                padding: 24px;
+            }
 
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
+            .section-heading h2 {
+                font-size: 26px;
             }
         }
     </style>
@@ -943,415 +584,265 @@
 
 <body>
 
-    <!-- Navigation -->
-    <header class="site-header">
-        <nav class="navbar">
-            <a href="index.html" class="logo">
-                <span>Software QA</span>
-                <span class="logo-highlight">Tester</span>
-            </a>
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>Software QA</span>
+            <span class="logo-highlight">Tester</span>
+        </a>
 
-            <ul class="nav-links desktop-nav">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" class="active" aria-current="page">About</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="myproject.html">Projects</a></li>
-                
-                <li><a href="documentation.html">Documentation</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-
-            <button class="menu-toggle" id="menuToggle" type="button"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false" aria-controls="mobileNav">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </nav>
-    </header>
-
-    <!-- Mobile navigation -->
-    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
-
-    <aside class="mobile-nav" id="mobileNav"
-           aria-label="Mobile navigation" aria-hidden="true" inert>
-        <div class="mobile-nav-header">
-            <div class="mobile-nav-title">Software QA <span>Tester</span></div>
-            <button class="menu-close" id="menuClose" type="button"
-                    aria-label="Close navigation menu">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <ul class="mobile-nav-links">
-            <li><a href="index.html"><i class="fa-solid fa-house"></i>Home</a></li>
-            <li><a href="about.html" class="active" aria-current="page"><i class="fa-solid fa-user"></i>About</a></li>
-            <li><a href="skills.html"><i class="fa-solid fa-laptop-code"></i>Skills</a></li>
-            <li><a href="myproject.html"><i class="fa-solid fa-folder-open"></i>Projects</a></li>
-            
-            <li><a href="documentation.html"><i class="fa-solid fa-file-lines"></i>Documentation</a></li>
-            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a></li>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active" aria-current="page">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="myproject.html">Projects</a></li>
+            <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="contact.html">Contact</a></li>
         </ul>
 
-        <div class="mobile-nav-footer">Ensuring quality, one test at a time.</div>
-    </aside>
+        <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+</header>
 
-    <main>
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
 
-        <!-- Hero -->
-        <section class="about-hero">
-            <div class="container hero-layout">
-                <div class="hero-copy">
-                    <span class="eyebrow">
-                        <i class="fa-solid fa-user"></i>
-                        A LITTLE ABOUT ME
-                    </span>
+<aside class="mobile-menu" id="mobile-menu"
+    aria-label="Mobile navigation" aria-hidden="true" inert>
 
-                    <h1>
-                        Passionate About Quality.<br>
-                        <span>Focused on Excellence.</span>
-                    </h1>
+    <div class="mobile-menu-header">
+        <div class="mobile-menu-title">Software QA <span>Tester</span></div>
+        <button class="menu-close" id="menu-close" type="button"
+            aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
 
-                    <p>
-                        I am a Software QA tester interested in software testing, defect identification, and
-                         creating reliable digital experiences.
-                         I enjoy exploring how applications work, identifying potential issues, checking functionality, and
-                          finding ways to improve software quality.
-                    </p>
+    <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="myproject.html">Projects</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</aside>
 
-                    <div class="hero-note">
-                        <span class="hero-chip">
-                            <i class="fa-solid fa-lightbulb"></i>
-                            Curious mind.
-                        </span>
-                        <span class="hero-chip">
-                            <i class="fa-solid fa-circle-check"></i>
-                            Quality-driven approach.
-                        </span>
-                    </div>
-                </div>
+<main>
 
-                <div class="hero-visual">
-                    <div class="profile-card">
-                        <img src="images/my-photo.jpg"
-                             alt="My professional profile photo"
-                             width="350" height="420">
+    <!-- About Me -->
+    <section class="about-hero">
+        <div class="about-container">
 
-                        <div class="profile-caption">
-                            <span class="status-dot"></span>
-                            Aspiring QA Professional
-                        </div>
-                    </div>
+            <div class="about-image">
+                <div class="photo-frame">
+                    <img src="images/my-photo.jpg"
+                        alt="Portrait of Grishma Khulal Thapa"
+                        width="800" height="1000"
+                        loading="eager" fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
-        </section>
 
-        <!-- Journey -->
-        <section class="journey-section">
-            <div class="container journey-layout">
-                <div class="section-intro">
-                    <span class="eyebrow">
-                        <i class="fa-solid fa-compass"></i>
-                        MY JOURNEY
-                    </span>
+            <div class="about-content">
+                <h1>More Than Just <span>Finding Bugs.</span></h1>
 
-                    <h2>Learning to Think<br><span>Like a Tester</span></h2>
+                <p>
+                    My interest in software quality developed through learning about
+                    software testing and understanding how applications work. I enjoy
+                    exploring applications, identifying unexpected behavior, and
+                    checking whether features work as intended.
+                </p>
 
-                    <p>
-                        Understanding an application is the first step toward
-                        making it more reliable.
-                    </p>
-                </div>
+                <p>
+                    For me, testing is not just about finding bugs; it is about
+                    understanding the user experience and helping make software
+                    more reliable.
+                </p>
 
-                <article class="journey-card">
-                    <div class="journey-visual">
-                        <div class="journey-icon">
-                            <i class="fa-solid fa-magnifying-glass-chart"></i>
-                        </div>
-                        <span class="journey-line"></span>
-                        <div class="journey-check">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                    </div>
-
-                    <div class="journey-content">
-                        <span class="journey-kicker">MY QA JOURNEY</span>
-                        <h3>From Curiosity to Quality</h3>
-
-                        <p>
-                            My interest in Quality Assurance comes from understanding how software works and identifying problems that may affect users.
-                             Through academic work and hands-on projects, I have gained practical experience in manual testing, test case design, functional testing,
-                              and bug reporting.
-                         I value attention to detail, logical thinking, and continuous learning. I am also building my automation testing skills using Playwright and 
-                         JavaScript, with the goal of growing as a well-rounded Software QA Tester.
-                        </p>
-
-                        
-
-                        <div class="journey-highlights">
-                            <span><i class="fa-solid fa-circle-check"></i>Practical Learning</span>
-                            <span><i class="fa-solid fa-circle-check"></i>Analytical Thinking</span>
-                            <span><i class="fa-solid fa-circle-check"></i>Continuous Growth</span>
-                        </div>
-                    </div>
-                </article>
+                <p>
+                    I am continuously building my skills through practical projects,
+                    manual testing, and learning test automation with Playwright
+                    and JavaScript.
+                </p>
             </div>
-        </section>
 
-        <!-- Background and interests -->
-        <section class="about-details">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">
-                        <i class="fa-solid fa-layer-group"></i>
-                        MY FOUNDATION
-                    </span>
-
-                    <h2>Education, <span>Skills &amp; Interests</span></h2>
-
-                    <p>
-                        The knowledge, abilities, and interests that shape
-                        my approach to software quality.
-                    </p>
-                </div>
-
-                <div class="about-grid">
-
-                    <!-- Education -->
-                    <article class="about-card education-card">
-                        <div class="card-top">
-                            <div class="about-icon education-icon">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                            </div>
-                            <span class="card-number">01</span>
-                        </div>
-
-                        <h3>Education</h3>
-                        <p class="card-description">
-                            Building my academic and technical foundation through
-                            computer applications and technology.
-                        </p>
-
-                        <div class="education-timeline">
-                            <div class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <div class="timeline-content">
-                                    <span class="education-level">BACHELOR'S DEGREE</span>
-                                    <h4>Bachelor of Computer Applications (BCA)</h4>
-                                    <p class="institution">
-                                        <i class="fa-solid fa-building-columns"></i>
-                                        Divyagyan College
-                                    </p>
-                                    <span class="education-year">
-                                        <i class="fa-regular fa-calendar"></i>
-                                        2023 – 2028
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <div class="timeline-content">
-                                    <span class="education-level">HIGHER SECONDARY</span>
-                                    <h4>+2 Science (Biology)</h4>
-                                    <p class="institution">
-                                        <i class="fa-solid fa-building-columns"></i>
-                                        Little Angels' College
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-footer">
-                            <i class="fa-solid fa-book-open"></i>
-                            Learning Never Stops
-                        </div>
-                    </article>
-
-                    <!-- Testing -->
-                    <article class="about-card testing-card">
-                        <div class="card-top">
-                            <div class="about-icon testing-icon">
-                                <i class="fa-solid fa-bug-slash"></i>
-                            </div>
-                            <span class="card-number">02</span>
-                        </div>
-
-                        <h3>Software Testing</h3>
-                        <p class="card-description">
-                            Learning to verify application functionality, identify
-                            defects, and check whether software behaves as expected.
-                        </p>
-
-                        <div class="skill-list">
-                            <span><i class="fa-solid fa-circle-check"></i>Manual Testing</span>
-                            <span><i class="fa-solid fa-circle-check"></i>Test Case Design</span>
-                            <span><i class="fa-solid fa-circle-check"></i>Bug Reporting</span>
-                            <span><i class="fa-solid fa-circle-check"></i>Functional Testing</span>
-                            <span><i class="fa-solid fa-circle-check"></i>Regression Testing</span>
-                        </div>
-
-                        <div class="card-footer">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            Quality First
-                        </div>
-                    </article>
-
-                    <!-- Problem solving -->
-                    <article class="about-card problem-card">
-                        <div class="card-top">
-                            <div class="about-icon problem-icon">
-                                <i class="fa-solid fa-lightbulb"></i>
-                            </div>
-                            <span class="card-number">03</span>
-                        </div>
-
-                        <h3>Problem Solving</h3>
-                        <p class="card-description">
-                            I enjoy investigating unexpected results, exploring
-                            possible causes, and understanding why an application
-                            behaves differently than expected.
-                        </p>
-
-                        <div class="feature-list">
-                            <div>
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                                <span>Investigating Defects</span>
-                            </div>
-                            <div>
-                                <i class="fa-solid fa-brain"></i>
-                                <span>Logical Thinking</span>
-                            </div>
-                            <div>
-                                <i class="fa-solid fa-file-circle-check"></i>
-                                <span>Clear Bug Reports</span>
-                            </div>
-                        </div>
-
-                        <div class="card-footer">
-                            <i class="fa-solid fa-crosshairs"></i>
-                            Attention to Detail
-                        </div>
-                    </article>
-
-                    <!-- Interests -->
-                    <article class="about-card interest-card">
-                        <div class="card-top">
-                            <div class="about-icon interest-icon">
-                                <i class="fa-solid fa-rocket"></i>
-                            </div>
-                            <span class="card-number">04</span>
-                        </div>
-
-                        <h3>Interests &amp; Growth</h3>
-                        <p class="card-description">
-                            I am interested in learning new tools, gaining practical
-                            experience, and expanding my knowledge of software
-                            quality assurance.
-                        </p>
-
-                        <div class="interest-list">
-                            <div>
-                                <i class="fa-solid fa-robot"></i>
-                                <span>Test Automation</span>
-                            </div>
-                            <div>
-                                <i class="fa-solid fa-microchip"></i>
-                                <span>New Testing Tools</span>
-                            </div>
-                            <div>
-                                <i class="fa-solid fa-code"></i>
-                                <span>Practical Projects</span>
-                            </div>
-                        </div>
-
-                        <div class="card-footer">
-                            <i class="fa-solid fa-arrow-trend-up"></i>
-                            Always Improving
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Closing -->
-        <section class="quality-closing">
-            <div class="container">
-                <div class="closing-content">
-                    <h2>Quality Is Built Through Care.</h2>
-                    <p>
-                        Every detail matters. By testing thoughtfully, learning
-                        continuously, and keeping users in mind, I aim to contribute
-                        to software experiences people can trust.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="footer-container">
-            <a href="about.html" class="footer-logo">
-                <i class="fa-solid fa-shield-halved"></i>
-                QA Portfolio
-            </a>
-
-            <p>Ensuring quality, one test at a time.</p>
-            <div class="footer-divider"></div>
-
-            <span class="copyright">&copy; QA Portfolio. All rights reserved.</span>
         </div>
-    </footer>
+    </section>
 
-    <script>
-        const menuToggle = document.getElementById("menuToggle");
-        const menuClose = document.getElementById("menuClose");
-        const mobileNav = document.getElementById("mobileNav");
-        const navOverlay = document.getElementById("navOverlay");
+    <!-- Education -->
+    <section class="section education-section">
+        <div class="section-container">
 
-        function openMenu() {
-            mobileNav.classList.add("open");
-            navOverlay.classList.add("show");
-            document.body.classList.add("menu-open");
+            <div class="section-heading">
+                <h2>My <span>Education</span></h2>
+                <p>
+                    My academic background has shaped my learning journey
+                    and introduced me to different fields of knowledge.
+                </p>
+            </div>
 
-            mobileNav.removeAttribute("inert");
-            mobileNav.setAttribute("aria-hidden", "false");
-            navOverlay.setAttribute("aria-hidden", "false");
-            menuToggle.setAttribute("aria-expanded", "true");
+            <div class="education-grid">
 
-            menuClose.focus();
+                <div class="education-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <p class="institution">Divyagyan College</p>
+                    <p class="year">2023 – 2028</p>
+                </div>
+
+                <div class="education-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>+2 Science (Biology)</h3>
+                    <p class="institution">Little Angels' College</p>
+                    <p class="year">2020 – 2022</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interests -->
+    <section class="section interests-section">
+        <div class="section-container">
+
+            <div class="section-heading">
+                <h2>What Drives <span>Me</span></h2>
+                <p>
+                    The areas I enjoy exploring and continuously improving.
+                </p>
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bug"></i>
+                    </div>
+
+                    <h3>Software Testing</h3>
+                    <p>
+                        Exploring applications, writing test cases,
+                        identifying defects, and checking whether
+                        software behaves as expected.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>Problem Solving</h3>
+                    <p>
+                        Looking beyond the obvious, investigating
+                        unexpected behavior, and paying attention
+                        to the details that matter.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <h3>Continuous Learning</h3>
+                    <p>
+                        Exploring new technologies and gradually
+                        developing my knowledge of automation
+                        testing and software development.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing Statement -->
+    <section class="closing-section">
+        <h2>Quality Is Built Through <span>Care.</span></h2>
+        <h2>Every Detail Matters.</h2>
+
+        <p>
+            I believe that thoughtful testing and attention to detail
+            help create reliable software experiences that users can trust.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <a href="index.html" class="footer-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            QA Portfolio
+        </a>
+
+        <p>Ensuring quality, one test at a time.</p>
+        <div class="footer-divider"></div>
+
+        <span class="copyright">
+            &copy; QA Portfolio. All rights reserved.
+        </span>
+    </div>
+</footer>
+
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuOverlay = document.getElementById("menu-overlay");
+    const menuClose = document.getElementById("menu-close");
+    const mobileLinks = document.querySelectorAll(".mobile-nav-links a");
+
+    function openMenu() {
+        mobileMenu.classList.add("open");
+        menuOverlay.classList.add("show");
+        document.body.classList.add("menu-open");
+
+        mobileMenu.removeAttribute("inert");
+        mobileMenu.setAttribute("aria-hidden", "false");
+        menuOverlay.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        menuClose.focus();
+    }
+
+    function closeMenu(returnFocus = true) {
+        mobileMenu.classList.remove("open");
+        menuOverlay.classList.remove("show");
+        document.body.classList.remove("menu-open");
+
+        mobileMenu.setAttribute("inert", "");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        menuOverlay.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        if (returnFocus) menuToggle.focus();
+    }
+
+    menuToggle.addEventListener("click", openMenu);
+    menuClose.addEventListener("click", () => closeMenu());
+    menuOverlay.addEventListener("click", () => closeMenu());
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
+            closeMenu();
         }
+    });
 
-        function closeMenu(returnFocus = true) {
-            mobileNav.classList.remove("open");
-            navOverlay.classList.remove("show");
-            document.body.classList.remove("menu-open");
-
-            mobileNav.setAttribute("inert", "");
-            mobileNav.setAttribute("aria-hidden", "true");
-            navOverlay.setAttribute("aria-hidden", "true");
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            if (returnFocus) menuToggle.focus();
-        }
-
-        menuToggle.addEventListener("click", openMenu);
-        menuClose.addEventListener("click", () => closeMenu());
-        navOverlay.addEventListener("click", () => closeMenu());
-
-        document.querySelectorAll(".mobile-nav-links a").forEach(link => {
-            link.addEventListener("click", () => closeMenu(false));
-        });
-
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape" && mobileNav.classList.contains("open")) {
-                closeMenu();
-            }
-        });
-    </script>
+    mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => closeMenu(false));
+    });
+</script>
 
 </body>
 </html>
-

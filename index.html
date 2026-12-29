@@ -1,27 +1,19 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Software QA Tester portfolio showcasing manual testing, automation projects, skills, and professional experience.">
-    <title>Home | Software QA Tester</title>
+    <meta name="description" content="Grishma Khulal Thapa's Software QA Portfolio">
+    <title>Grishma Khulal Thapa | Software QA Portfolio</title>
 
     <link rel="preload" as="image" href="images/my-photo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
 
         body {
             width: 100%;
@@ -32,20 +24,13 @@
             line-height: 1.7;
         }
 
-        body.menu-open {
-            overflow: hidden;
-        }
+        body.menu-open { overflow: hidden; }
+        a { text-decoration: none; }
 
-        a {
-            text-decoration: none;
-        }
-
-        /* Navbar */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            width: 100%;
             background: #fff;
             border-bottom: 1px solid #e5eaf2;
         }
@@ -69,9 +54,7 @@
         }
 
         .logo-highlight,
-        .mobile-menu-title span {
-            color: #2477e8;
-        }
+        .mobile-menu-title span { color: #2477e8; }
 
         .nav-links {
             display: flex;
@@ -87,19 +70,14 @@
             color: #53627a;
             font-size: 14px;
             font-weight: 600;
-            transition: color 0.3s ease;
+            transition: color .3s;
         }
 
         .nav-links a:hover,
-        .nav-links a.active {
-            color: #2477e8;
-        }
+        .nav-links a.active { color: #2477e8; }
 
-        .nav-links a.active {
-            border-bottom: 2px solid #2477e8;
-        }
+        .nav-links a.active { border-bottom: 2px solid #2477e8; }
 
-        /* Mobile Menu */
         .menu-toggle {
             display: none;
             align-items: center;
@@ -118,10 +96,10 @@
             position: fixed;
             inset: 0;
             z-index: 1100;
-            background: rgba(15, 30, 55, 0.45);
+            background: rgba(15,30,55,.45);
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: .3s;
         }
 
         .menu-overlay.show {
@@ -141,14 +119,12 @@
             height: 100dvh;
             padding: 25px 22px;
             background: #fff;
-            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08);
+            box-shadow: -8px 0 30px rgba(0,0,0,.08);
             transform: translateX(100%);
-            transition: transform 0.3s ease;
+            transition: transform .3s;
         }
 
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
+        .mobile-menu.open { transform: translateX(0); }
 
         .mobile-menu-header {
             display: flex;
@@ -190,7 +166,7 @@
             color: #53627a;
             font-size: 15px;
             font-weight: 600;
-            transition: background 0.3s ease, color 0.3s ease;
+            transition: .3s;
         }
 
         .mobile-nav-links a:hover,
@@ -210,58 +186,40 @@
 
         .hero-container {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.15fr .85fr;
             align-items: center;
             width: min(1120px, 90%);
             margin: auto;
             gap: 55px;
         }
 
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 24px;
-            padding: 7px 15px;
-            border: 1px solid #d4e4ff;
-            border-radius: 30px;
-            background: #e5efff;
-            color: #2477e8;
-            font-size: 13px;
-            font-weight: 700;
-        }
+        .hero-content { max-width: 650px; }
 
         .hero-content h1 {
             margin-bottom: 22px;
             color: #172b4d;
-            font-size: clamp(32px, 3.5vw, 46px);
+            font-size: clamp(25px, 3.5vw, 42px);
             line-height: 1.2;
             letter-spacing: -1px;
+            white-space: nowrap;
         }
 
-        .hero-content h1 span {
-            color: #2477e8;
-        }
+        .hero-content h1 span { color: #2477e8; }
 
-        /* Professional Summary */
         .summary-card {
             margin-bottom: 32px;
             padding: 24px;
             border: 1px solid #dbe7f8;
             border-left: 4px solid #2477e8;
             border-radius: 14px;
-            background: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 12px 32px rgba(30, 75, 130, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(255,255,255,.92);
+            box-shadow: 0 12px 32px rgba(30,75,130,.08);
+            transition: transform .3s, box-shadow .3s;
         }
 
         .summary-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 38px rgba(30, 75, 130, 0.12);
+            box-shadow: 0 16px 38px rgba(30,75,130,.12);
         }
 
         .summary-card p {
@@ -270,30 +228,8 @@
             line-height: 1.9;
         }
 
-        .summary-card strong {
-            color: #172b4d;
-        }
+        .summary-card strong { color: #172b4d; }
 
-        /* Collaboration Message */
-        .hero-message {
-            max-width: 520px;
-            margin: 0 auto 25px;
-            text-align: center;
-        }
-
-        .hero-message h2 {
-            margin-bottom: 8px;
-            color: #172b4d;
-            font-size: 23px;
-            line-height: 1.4;
-        }
-
-        .hero-message p {
-            color: #53627a;
-            font-size: 15px;
-        }
-
-        /* Hero Buttons */
         .hero-buttons {
             display: flex;
             align-items: center;
@@ -314,7 +250,7 @@
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all .3s;
         }
 
         .btn-primary {
@@ -341,7 +277,6 @@
             color: #fff;
         }
 
-        /* Profile Photo */
         .hero-image {
             display: flex;
             align-items: center;
@@ -355,7 +290,7 @@
             border: 1px solid #dbe7f8;
             border-radius: 24px;
             background: #fff;
-            box-shadow: 0 20px 55px rgba(30, 75, 130, 0.12);
+            box-shadow: 0 20px 55px rgba(30,75,130,.12);
         }
 
         .photo-frame img {
@@ -367,7 +302,6 @@
             object-position: center;
         }
 
-        /* Footer */
         .site-footer {
             padding: 38px 0 25px;
             background: #14243e;
@@ -393,23 +327,16 @@
             color: #66a5ff;
         }
 
-        .site-footer p {
-            color: #c1cde0;
-            font-size: 14px;
-        }
+        .site-footer p { color: #c1cde0; font-size: 14px; }
 
         .footer-divider {
             height: 1px;
             margin: 25px 0 18px;
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255,255,255,.14);
         }
 
-        .copyright {
-            color: #aebbd0;
-            font-size: 12px;
-        }
+        .copyright { color: #aebbd0; font-size: 12px; }
 
-        /* Tablet and Mobile Navigation */
         @media (max-width: 1050px) {
             .navbar {
                 flex-direction: row;
@@ -418,42 +345,17 @@
                 gap: 15px;
             }
 
-            .nav-links {
-                display: none;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .hero-container {
-                gap: 35px;
-            }
-
-            .hero-content h1 {
-                font-size: 38px;
-            }
-
-            .summary-card {
-                padding: 20px;
-            }
+            .nav-links { display: none; }
+            .menu-toggle { display: flex; }
+            .hero-container { gap: 35px; }
+            .hero-content h1 { font-size: 30px; }
+            .summary-card { padding: 20px; }
         }
 
-        /* Mobile Layout */
         @media (max-width: 768px) {
-            .navbar {
-                width: 94%;
-                padding: 13px 0;
-                gap: 10px;
-            }
-
-            .logo {
-                font-size: 21px;
-            }
-
-            .home-hero {
-                padding: 45px 0 55px;
-            }
+            .navbar { width: 94%; padding: 13px 0; gap: 10px; }
+            .logo { font-size: 21px; }
+            .home-hero { padding: 45px 0 55px; }
 
             .hero-container {
                 grid-template-columns: 1fr;
@@ -468,278 +370,209 @@
             }
 
             .hero-content h1 {
-                font-size: 36px;
-                letter-spacing: -0.5px;
+                font-size: clamp(22px, 5vw, 34px);
+                letter-spacing: -.5px;
             }
 
-            .summary-card {
-                padding: 21px;
-                text-align: left;
-            }
-
-            .summary-card p {
-                font-size: 14px;
-            }
-
-            .hero-message {
-                margin-right: auto;
-                margin-left: auto;
-                text-align: center;
-            }
-
-            .hero-message h2 {
-                font-size: 21px;
-            }
-
-            .hero-message p {
-                text-align: center;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-image {
-                grid-row: 1;
-            }
-
-            .photo-frame {
-                width: min(280px, 85%);
-            }
+            .summary-card { padding: 21px; text-align: left; }
+            .summary-card p { font-size: 14px; }
+            .hero-buttons { justify-content: center; }
+            .hero-image { grid-row: 1; }
+            .photo-frame { width: min(280px, 85%); }
         }
 
-        /* Small Mobile */
         @media (max-width: 480px) {
-            .logo {
-                font-size: 20px;
-            }
+            .logo { font-size: 20px; }
 
             .hero-content h1 {
-                font-size: 31px;
+                font-size: clamp(19px, 5.2vw, 25px);
+                letter-spacing: -.6px;
             }
 
-            .hero-tag {
-                font-size: 12px;
-            }
-
-            .summary-card {
-                padding: 18px;
-            }
+            .summary-card { padding: 18px; }
 
             .hero-buttons {
                 flex-direction: column;
                 align-items: stretch;
             }
 
-            .hero-buttons .btn {
-                width: 100%;
-            }
+            .hero-buttons .btn { width: 100%; }
         }
 
         @media (max-width: 360px) {
-            .logo {
-                font-size: 19px;
-            }
-
-            .hero-content h1 {
-                font-size: 28px;
-            }
+            .logo { font-size: 19px; }
+            .hero-content h1 { font-size: 18px; }
         }
     </style>
 </head>
 
 <body>
 
-    <header class="site-header">
-        <nav class="navbar">
-            <a href="index.html" class="logo">
-                <span>Software QA</span>
-                <span class="logo-highlight">Tester</span>
-            </a>
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>Software QA</span>
+            <span class="logo-highlight">Tester</span>
+        </a>
 
-            <ul class="nav-links">
-                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="myproject.html">Projects</a></li>
-               
-                <li><a href="documentation.html">Documentation</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mobile-menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </nav>
-    </header>
-
-    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
-
-    <aside
-        class="mobile-menu"
-        id="mobile-menu"
-        aria-label="Mobile navigation"
-        aria-hidden="true"
-        inert>
-
-        <div class="mobile-menu-header">
-            <div class="mobile-menu-title">
-                Software QA <span>Tester</span>
-            </div>
-
-            <button
-                class="menu-close"
-                id="menu-close"
-                type="button"
-                aria-label="Close navigation menu">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <ul class="mobile-nav-links">
+        <ul class="nav-links">
             <li><a href="index.html" class="active" aria-current="page">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="skills.html">Skills</a></li>
             <li><a href="myproject.html">Projects</a></li>
-            
             <li><a href="documentation.html">Documentation</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-    </aside>
 
-    <main>
-        <section class="home-hero">
-            <div class="hero-container">
+        <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+</header>
 
-                <div class="hero-content">
-                    <h1>
-                        <span>Finding Bugs. Building Trust.</span>
-                    </h1>
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
 
-                    <div class="summary-card">
-                        <p>
-                            <strong>Software QA Tester</strong> with practical experience in manual testing, test case design, bug reporting, and defect identification.
-                             Familiar with functional, regression, negative, and end-to-end testing, along with foundational knowledge of test automation
-                              using Playwright and JavaScript. 
-                              Focused on improving software quality and helping deliver reliable, user-friendly applications.
-                        </p>
-                    </div>
+<aside class="mobile-menu" id="mobile-menu"
+    aria-label="Mobile navigation" aria-hidden="true" inert>
 
-                    <div class="hero-message">
-                        <p>
-                            <strong>
-                                Let's connect and create better software through
-                                quality testing.
-                            </strong>
-                        </p>
-                    </div>
+    <div class="mobile-menu-header">
+        <div class="mobile-menu-title">Software QA <span>Tester</span></div>
+        <button class="menu-close" id="menu-close" type="button"
+            aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
 
-                    <div class="hero-buttons">
-                        <a href="images/Grishma_Thapa_CV.pdf" class="btn btn-primary" download>
-                            <i class="fa-solid fa-download"></i>
-                            Download CV
-                        </a>
+    <ul class="mobile-nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="myproject.html">Projects</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</aside>
 
-                        <a href="contact.html" class="btn btn-outline">
-                            <i class="fa-regular fa-envelope"></i>
-                            Get in Touch
-                        </a>
+<main>
+    <section class="home-hero">
+        <div class="hero-container">
 
-                        <a href="myproject.html" class="btn btn-outline">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            View My Work
-                        </a>
-                    </div>
+            <div class="hero-content">
+                <h1>Finding Bugs. <span>Building Trust.</span></h1>
+
+                <div class="summary-card">
+                    <p>
+                        Hi, I am <strong>Grishma Khulal Thapa</strong>, a
+                        Software Quality Enthusiast with practical
+                        experience in manual testing, test case design,
+                        bug reporting, and defect identification.
+                        Familiar with functional, regression, negative,
+                        and end-to-end testing, along with foundational
+                        knowledge of test automation using Playwright
+                        and JavaScript. Focused on improving software
+                        quality and helping deliver reliable,
+                        user-friendly applications.
+                    </p>
                 </div>
 
-                <div class="hero-image">
-                    <div class="photo-frame">
-                        <img
-                            src="images/my-photo.jpg"
-                            alt="My profile photo"
-                            width="800"
-                            height="1000"
-                            loading="eager"
-                            fetchpriority="high"
-                            decoding="async">
-                    </div>
-                </div>
+                <div class="hero-buttons">
+                    <a href="images/Grishma_Thapa_CV.pdf"
+                       class="btn btn-primary" download>
+                        <i class="fa-solid fa-download"></i>
+                        Download CV
+                    </a>
 
+                    <a href="contact.html" class="btn btn-outline">
+                        <i class="fa-regular fa-envelope"></i>
+                        Get in Touch
+                    </a>
+
+                    <a href="myproject.html" class="btn btn-outline">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        View My Work
+                    </a>
+                </div>
             </div>
-        </section>
-    </main>
 
-    <footer class="site-footer">
-        <div class="footer-container">
-            <a href="index.html" class="footer-logo">
-                <i class="fa-solid fa-shield-halved"></i>
-                QA Portfolio
-            </a>
+            <div class="hero-image">
+                <div class="photo-frame">
+                    <img src="images/my-photo.jpg"
+                        alt="Portrait of Grishma Khulal Thapa"
+                        width="800" height="1000"
+                        loading="eager" fetchpriority="high"
+                        decoding="async">
+                </div>
+            </div>
 
-            <p>Ensuring quality, one test at a time.</p>
-            <div class="footer-divider"></div>
-
-            <span class="copyright">
-                &copy; QA Portfolio. All rights reserved.
-            </span>
         </div>
-    </footer>
+    </section>
+</main>
 
-    <script>
-        const menuToggle = document.getElementById("menu-toggle");
-        const mobileMenu = document.getElementById("mobile-menu");
-        const menuOverlay = document.getElementById("menu-overlay");
-        const menuClose = document.getElementById("menu-close");
-        const mobileLinks = document.querySelectorAll(".mobile-nav-links a");
+<footer class="site-footer">
+    <div class="footer-container">
+        <a href="index.html" class="footer-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            QA Portfolio
+        </a>
 
-        function openMenu() {
-            mobileMenu.classList.add("open");
-            menuOverlay.classList.add("show");
-            document.body.classList.add("menu-open");
+        <p>Ensuring quality, one test at a time.</p>
+        <div class="footer-divider"></div>
 
-            mobileMenu.removeAttribute("inert");
-            mobileMenu.setAttribute("aria-hidden", "false");
-            menuOverlay.setAttribute("aria-hidden", "false");
-            menuToggle.setAttribute("aria-expanded", "true");
+        <span class="copyright">
+            &copy; QA Portfolio. All rights reserved.
+        </span>
+    </div>
+</footer>
 
-            menuClose.focus();
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuOverlay = document.getElementById("menu-overlay");
+    const menuClose = document.getElementById("menu-close");
+    const mobileLinks = document.querySelectorAll(".mobile-nav-links a");
+
+    function openMenu() {
+        mobileMenu.classList.add("open");
+        menuOverlay.classList.add("show");
+        document.body.classList.add("menu-open");
+
+        mobileMenu.removeAttribute("inert");
+        mobileMenu.setAttribute("aria-hidden", "false");
+        menuOverlay.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        menuClose.focus();
+    }
+
+    function closeMenu(returnFocus = true) {
+        mobileMenu.classList.remove("open");
+        menuOverlay.classList.remove("show");
+        document.body.classList.remove("menu-open");
+
+        mobileMenu.setAttribute("inert", "");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        menuOverlay.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        if (returnFocus) menuToggle.focus();
+    }
+
+    menuToggle.addEventListener("click", openMenu);
+    menuClose.addEventListener("click", () => closeMenu());
+    menuOverlay.addEventListener("click", () => closeMenu());
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
+            closeMenu();
         }
+    });
 
-        function closeMenu(returnFocus = true) {
-            mobileMenu.classList.remove("open");
-            menuOverlay.classList.remove("show");
-            document.body.classList.remove("menu-open");
-
-            mobileMenu.setAttribute("inert", "");
-            mobileMenu.setAttribute("aria-hidden", "true");
-            menuOverlay.setAttribute("aria-hidden", "true");
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            if (returnFocus) menuToggle.focus();
-        }
-
-        menuToggle.addEventListener("click", openMenu);
-        menuClose.addEventListener("click", () => closeMenu());
-        menuOverlay.addEventListener("click", () => closeMenu());
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
-                closeMenu();
-            }
-        });
-
-        mobileLinks.forEach((link) => {
-            link.addEventListener("click", () => closeMenu(false));
-        });
-    </script>
+    mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => closeMenu(false));
+    });
+</script>
 
 </body>
 </html>
-
-
