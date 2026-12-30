@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore my software QA testing projects, including manual testing, automation testing, and API testing.">
+    <meta name="description" content="Explore my QA testing and software development projects, including manual testing, automation testing, API testing, and web development.">
     <title>Projects | Software QA Tester</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -15,9 +16,7 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: "Segoe UI", Arial, sans-serif;
@@ -27,9 +26,7 @@
             overflow-x: hidden;
         }
 
-        body.menu-open {
-            overflow: hidden;
-        }
+        body.menu-open { overflow: hidden; }
 
         a {
             color: inherit;
@@ -41,7 +38,6 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            width: 100%;
             background: #fff;
             border-bottom: 1px solid #e5eaf2;
         }
@@ -67,9 +63,7 @@
         }
 
         .logo-highlight,
-        .mobile-menu-title span {
-            color: #2477e8;
-        }
+        .mobile-menu-title span { color: #2477e8; }
 
         .nav-links {
             display: flex;
@@ -80,29 +74,22 @@
             list-style: none;
         }
 
-        .nav-links li {
-            white-space: nowrap;
-        }
-
         .nav-links a {
             color: #53627a;
             font-size: 14px;
             font-weight: 600;
-            transition: color 0.3s ease;
         }
 
         .nav-links a:hover,
-        .nav-links a.active {
-            color: #2477e8;
-        }
+        .nav-links a.active { color: #2477e8; }
 
         .nav-links a.active {
             padding-bottom: 6px;
             border-bottom: 2px solid #2477e8;
         }
 
-        /* Mobile Menu */
-        .menu-toggle {
+        .menu-toggle,
+        .menu-close {
             display: none;
             align-items: center;
             justify-content: center;
@@ -116,6 +103,7 @@
             cursor: pointer;
         }
 
+        /* Mobile Navigation */
         .menu-overlay {
             position: fixed;
             inset: 0;
@@ -123,7 +111,7 @@
             background: rgba(15, 30, 55, 0.45);
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: 0.3s;
         }
 
         .menu-overlay.show {
@@ -145,12 +133,10 @@
             background: #fff;
             box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08);
             transform: translateX(100%);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s;
         }
 
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
+        .mobile-menu.open { transform: translateX(0); }
 
         .mobile-menu-header {
             display: flex;
@@ -166,14 +152,12 @@
         }
 
         .menu-close {
+            display: flex;
             width: 38px;
             height: 38px;
             border: none;
-            border-radius: 8px;
             background: #f1f5fb;
-            color: #172b4d;
             font-size: 19px;
-            cursor: pointer;
         }
 
         .mobile-nav-links {
@@ -191,7 +175,6 @@
             color: #53627a;
             font-size: 15px;
             font-weight: 600;
-            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .mobile-nav-links a:hover,
@@ -200,12 +183,11 @@
             color: #2477e8;
         }
 
-        /* Projects Section */
-        .projects-section {
-            padding: 75px 0 90px;
-        }
+        /* Projects */
+        .projects-section { padding: 75px 0 90px; }
 
-        .container {
+        .container,
+        .footer-container {
             width: min(1100px, 90%);
             margin: auto;
         }
@@ -222,20 +204,42 @@
             line-height: 1.25;
         }
 
-        .section-heading h1 span {
-            color: #2477e8;
-        }
+        .section-heading h1 span { color: #2477e8; }
 
         .section-heading p {
             color: #687890;
             font-size: 15px;
         }
 
-        /* Project Cards */
+        .project-category { margin-bottom: 55px; }
+
+        .category-heading {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .category-heading h2 {
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2477e8;
+            font-size: 25px;
+        }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
+        }
+
+        /* Center the single development project */
+        .development-projects-grid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .development-projects-grid .project-card {
+            width: 100%;
+            max-width: 520px;
         }
 
         .project-card {
@@ -246,7 +250,7 @@
             border: 1px solid #e1e8f2;
             border-radius: 13px;
             background: #fff;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
         }
 
         .project-card:hover {
@@ -257,7 +261,6 @@
 
         .project-icon {
             display: grid;
-            flex-shrink: 0;
             width: 50px;
             height: 50px;
             margin-bottom: 20px;
@@ -274,7 +277,7 @@
             line-height: 1.4;
         }
 
-        .project-description {
+        .project-card p {
             margin-bottom: 18px;
             color: #687890;
             font-size: 14px;
@@ -285,12 +288,12 @@
             font-size: 13px;
         }
 
-        .project-points {
+        .project-card ul {
             margin-bottom: 20px;
             list-style: none;
         }
 
-        .project-points li {
+        .project-card li {
             display: flex;
             align-items: flex-start;
             gap: 9px;
@@ -299,13 +302,13 @@
             font-size: 13px;
         }
 
-        .project-points i {
+        .project-card li i {
             flex-shrink: 0;
             margin-top: 5px;
             color: #159b74;
         }
 
-        .tools {
+        .tags {
             display: flex;
             flex-wrap: wrap;
             gap: 7px;
@@ -314,13 +317,55 @@
             border-top: 1px solid #edf1f7;
         }
 
-        .tools span {
+        .tags span {
             padding: 5px 9px;
             border-radius: 5px;
             background: #f0f5fc;
             color: #385578;
             font-size: 11px;
             font-weight: 600;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 10px 16px;
+            border-radius: 7px;
+            background: #2477e8;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .project-link:hover { background: #1763c5; }
+
+        .hidden-project { display: none !important; }
+
+        .show-more-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .show-more-btn {
+            padding: 11px 25px;
+            border: 1px solid #2477e8;
+            border-radius: 7px;
+            background: #2477e8;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .show-more-btn:hover {
+            background: #1763c5;
+            transform: translateY(-2px);
         }
 
         /* Footer */
@@ -331,25 +376,9 @@
             text-align: center;
         }
 
-        .footer-container {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
-
         .footer-logo {
             font-size: 19px;
             font-weight: 800;
-        }
-
-        .footer-logo i {
-            margin-right: 6px;
-            color: #66a5ff;
-        }
-
-        .site-footer p {
-            margin-top: 8px;
-            color: #c1cde0;
-            font-size: 14px;
         }
 
         .footer-divider {
@@ -358,107 +387,42 @@
             background: rgba(255, 255, 255, 0.15);
         }
 
-        .copyright {
-            color: #aebbd0;
-            font-size: 12px;
-        }
-
-        /* Tablet and Mobile */
+        /* Responsive */
         @media (max-width: 1050px) {
-            .navbar {
-                flex-direction: row;
-                justify-content: space-between;
-                padding: 16px 20px;
-                gap: 15px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .projects-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .navbar { padding: 16px 20px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: flex; }
+            .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 700px) {
-            .projects-section {
-                padding: 50px 0 65px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .project-card {
-                padding: 24px;
-            }
-
-            .section-heading p {
-                font-size: 14px;
-            }
+            .projects-grid { grid-template-columns: 1fr; }
+            .projects-section { padding: 50px 0 65px; }
+            .section-heading p { font-size: 14px; }
         }
 
-        /* Small Mobile */
         @media (max-width: 420px) {
-            .navbar {
-                padding: 14px 12px;
-                gap: 12px;
-            }
-
-            .logo {
-                font-size: 20px;
-            }
-
-            .container,
-            .footer-container {
-                width: 92%;
-            }
-
-            .projects-section {
-                padding: 40px 0 55px;
-            }
-
-            .section-heading {
-                margin-bottom: 30px;
-            }
-
-            .section-heading h1 {
-                font-size: 29px;
-            }
-
-            .project-card {
-                padding: 20px;
-            }
-
-            .project-card h2 {
-                font-size: 19px;
-            }
+            .navbar { padding: 14px 12px; }
+            .logo { font-size: 20px; }
+            .container, .footer-container { width: 92%; }
+            .projects-section { padding: 40px 0 55px; }
+            .section-heading { margin-bottom: 30px; }
+            .section-heading h1 { font-size: 29px; }
+            .project-card { padding: 20px; }
+            .project-card h2 { font-size: 19px; }
         }
 
         @media (max-width: 360px) {
-            .logo {
-                font-size: 18px;
-            }
-
-            .section-heading h1 {
-                font-size: 26px;
-            }
-
-            .project-card {
-                padding: 18px;
-            }
+            .logo { font-size: 18px; }
+            .section-heading h1 { font-size: 26px; }
+            .project-card { padding: 18px; }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- Header -->
     <header class="site-header">
         <nav class="navbar">
             <a href="index.html" class="logo">
@@ -475,36 +439,26 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
 
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false"
                 aria-controls="mobile-menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </nav>
     </header>
 
+    <!-- Mobile Menu -->
     <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
 
-    <aside
-        class="mobile-menu"
-        id="mobile-menu"
-        aria-label="Mobile navigation"
-        aria-hidden="true"
-        inert>
+    <aside class="mobile-menu" id="mobile-menu"
+        aria-label="Mobile navigation" aria-hidden="true" inert>
 
         <div class="mobile-menu-header">
             <div class="mobile-menu-title">
                 Software QA <span>Tester</span>
             </div>
 
-            <button
-                class="menu-close"
-                id="menu-close"
-                type="button"
+            <button class="menu-close" id="menu-close" type="button"
                 aria-label="Close navigation menu">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -524,224 +478,262 @@
         <section class="projects-section">
             <div class="container">
 
+                <!-- Page Heading -->
                 <div class="section-heading">
                     <h1>My <span>Projects</span></h1>
                     <p>
-                        A selection of software testing projects where I
-                        practiced test case design, functional testing,
-                        defect identification, API testing, and test automation.
+                        Explore my QA testing and development projects,
+                        showcasing my practical knowledge of software testing,
+                        automation, API testing, and web development.
                     </p>
                 </div>
 
-                <div class="projects-grid">
+                <!-- QA Testing Projects -->
+                <section class="project-category">
 
-                    <!-- SauceDemo -->
-                    <article class="project-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </div>
+                    <div class="category-heading">
+                        <h2>QA Testing Projects</h2>
+                    </div>
 
-                        <h2>SauceDemo Testing Project</h2>
+                    <div class="projects-grid" id="qa-projects">
 
-                        <p class="project-description">
-                            Manual and automated testing of the SauceDemo
-                            online shopping application.
-                        </p>
+                        <!-- SauceDemo -->
+                        <article class="project-card">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
 
-                        <h3>Testing Activities</h3>
+                            <h2>SauceDemo Testing Project</h2>
+                            <p>Manual and automated testing of the SauceDemo online shopping application.</p>
 
-                        <ul class="project-points">
-                            <li><i class="fa-solid fa-check"></i><span>Designed and executed 19 manual test cases.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Covered login, add-to-cart, and checkout modules.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Performed positive and negative testing.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Automated login, cart, and checkout flows using Playwright.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Verified validation messages, navigation, and order placement.</span></li>
-                        </ul>
+                            <h3>Testing Activities</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>Tested login, shopping cart, and checkout functionalities.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Practised positive and negative test scenarios.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Automated key user workflows using Playwright.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Verified application behaviour and validation messages.</span></li>
+                            </ul>
 
-                        <div class="tools">
-                            <span>Manual Testing</span>
-                            <span>Playwright</span>
-                            <span>JavaScript</span>
-                        </div>
-                    </article>
+                            <div class="tags">
+                                <span>Manual Testing</span>
+                                <span>Playwright</span>
+                                <span>JavaScript</span>
+                            </div>
+                        </article>
 
-                    <!-- DemoBlaze -->
-                    <article class="project-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-store"></i>
-                        </div>
+                        <!-- DemoBlaze -->
+                        <article class="project-card">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
 
-                        <h2>DemoBlaze Testing Project</h2>
+                            <h2>DemoBlaze Testing Project</h2>
+                            <p>Manual and automated testing of an online shopping website.</p>
 
-                        <p class="project-description">
-                            Manual and automated testing of an online
-                            shopping website.
-                        </p>
+                            <h3>Testing Activities</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>Tested signup, login, cart, and order placement functionalities.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Practised functional and validation testing.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Automated key shopping workflows using Playwright.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Verified alerts, application responses, and order completion.</span></li>
+                            </ul>
 
-                        <h3>Testing Activities</h3>
+                            <div class="tags">
+                                <span>Manual Testing</span>
+                                <span>Playwright</span>
+                                <span>JavaScript</span>
+                            </div>
+                        </article>
 
-                        <ul class="project-points">
-                            <li><i class="fa-solid fa-check"></i><span>Designed and executed 19 manual test cases.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Covered signup, login, add-to-cart, and place-order modules.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Performed functional and validation testing.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Automated authentication, cart, and purchase workflows.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Verified alerts, error messages, and order completion.</span></li>
-                        </ul>
+                        <!-- Complaint Management QA -->
+                        <article class="project-card">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
 
-                        <div class="tools">
-                            <span>Manual Testing</span>
-                            <span>Playwright</span>
-                            <span>JavaScript</span>
-                        </div>
-                    </article>
+                            <h2>Complaint Management System</h2>
+                            <p>Testing of a web-based complaint management application developed as an academic project.</p>
 
-                    <!-- Crop Management System -->
-                    <article class="project-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-seedling"></i>
-                        </div>
+                            <h3>Testing Activities</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>Tested user registration and login functionality.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Verified complaint submission and tracking workflows.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Checked admin complaint management and status updates.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Performed functional testing and checked form validations.</span></li>
+                            </ul>
 
-                        <h2>Crop Management System</h2>
+                            <div class="tags">
+                                <span>Manual Testing</span>
+                                <span>Functional Testing</span>
+                                <span>Validation Testing</span>
+                            </div>
+                        </article>
 
-                        <p class="project-description">
-                            Manual testing of an academic project designed
-                            to manage crop-related information and records.
-                        </p>
+                        <!-- Crop Management -->
+                        <article class="project-card hidden-project">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
 
-                        <h3>Testing Activities</h3>
+                            <h2>Crop Management System</h2>
+                            <p>Manual testing of an academic project designed to manage crop-related information and records.</p>
 
-                        <ul class="project-points">
-                            <li><i class="fa-solid fa-check"></i><span>Tested user registration, login, and admin login.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Tested crop, expense, and sales management modules.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Performed functional, negative, and validation testing.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Verified CRUD operations and access control.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Documented defects and performed retesting.</span></li>
-                        </ul>
+                            <h3>Testing Activities</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>Tested user registration, login, and admin login.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Tested crop, expense, and sales management modules.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Performed functional and validation testing.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Verified CRUD operations and access control.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Documented defects and performed retesting.</span></li>
+                            </ul>
 
-                        <div class="tools">
-                            <span>Manual Testing</span>
-                            <span>Functional Testing</span>
-                            <span>CRUD Testing</span>
-                        </div>
-                    </article>
+                            <div class="tags">
+                                <span>Manual Testing</span>
+                                <span>Functional Testing</span>
+                                <span>CRUD Testing</span>
+                            </div>
+                        </article>
 
-                    <!-- Skill Sharing System -->
-                    <article class="project-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
+                        <!-- Skill Sharing -->
+                        <article class="project-card hidden-project">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
 
-                        <h2>Skill Sharing System</h2>
+                            <h2>Skill Sharing System</h2>
+                            <p>Manual testing of an academic platform supporting Learner, Teacher, and Admin activities.</p>
 
-                        <p class="project-description">
-                            Manual testing of an academic platform supporting
-                            Learner, Teacher, and Admin activities.
-                        </p>
+                            <h3>Testing Activities</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>Tested Learner, Teacher, and Admin workflows.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Performed functional and end-to-end testing.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Verified role-based access and authorization.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Tested CRUD operations and file upload restrictions.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Checked session handling and certificate functionality.</span></li>
+                            </ul>
 
-                        <h3>Testing Activities</h3>
+                            <div class="tags">
+                                <span>Manual Testing</span>
+                                <span>Authorization Testing</span>
+                                <span>End-to-End Testing</span>
+                            </div>
+                        </article>
 
-                        <ul class="project-points">
-                            <li><i class="fa-solid fa-check"></i><span>Tested Learner, Teacher, and Admin workflows.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Performed functional and end-to-end testing.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Verified role-based access and authorization.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Tested CRUD operations and file upload restrictions.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Checked session handling and certificate functionality.</span></li>
-                        </ul>
+                        <!-- API Testing -->
+                        <article class="project-card hidden-project">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
 
-                        <div class="tools">
-                            <span>Manual Testing</span>
-                            <span>Authorization Testing</span>
-                            <span>End-to-End Testing</span>
-                        </div>
-                    </article>
+                            <h2>API Testing – CRUD Operations</h2>
+                            <p>Basic REST API testing practice using Postman to understand common HTTP methods.</p>
 
-                    <!-- Complaint Management System -->
-                    <article class="project-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-clipboard-check"></i>
-                        </div>
+                            <h3>Testing Activities</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>Practised GET requests to retrieve data.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Practised POST requests to create records.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Practised PUT requests to update records.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Practised DELETE requests to remove records.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Checked response data and status codes using Postman.</span></li>
+                            </ul>
 
-                        <h2>Complaint Management System</h2>
+                            <div class="tags">
+                                <span>API Testing</span>
+                                <span>Postman</span>
+                            </div>
+                        </article>
 
-                        <p class="project-description">
-                            Manual testing of a web-based system for
-                            submitting, managing, and tracking complaints.
-                        </p>
+                    </div>
 
-                        <h3>Testing Activities</h3>
+                    <div class="show-more-container">
+                        <button class="show-more-btn" id="show-more-btn"
+                            type="button" aria-expanded="false" aria-controls="qa-projects">
+                            Show More Projects
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </section>
 
-                        <ul class="project-points">
-                            <li><i class="fa-solid fa-check"></i><span>Tested login, logout, and user registration.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Tested complaint submission and profile editing.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Checked search, filters, and user notifications.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Verified admin dashboard and complaint status updates.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Performed functional, UI, validation, and end-to-end testing.</span></li>
-                        </ul>
+                <!-- Development Projects -->
+                <section class="project-category">
 
-                        <div class="tools">
-                            <span>Manual Testing</span>
-                            <span>UI Testing</span>
-                            <span>Functional Testing</span>
-                        </div>
-                    </article>
+                    <div class="category-heading">
+                        <h2>Development Projects</h2>
+                    </div>
 
-                    <!-- API Testing -->
-                    <article class="project-card">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
+                    <div class="projects-grid development-projects-grid">
 
-                        <h2>API Testing – CRUD Operations</h2>
+                        <!-- Complaint Management Development -->
+                        <article class="project-card">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
 
-                        <p class="project-description">
-                            API testing practice focused on verifying
-                            REST API endpoints and CRUD operations.
-                        </p>
+                            <h2>Complaint Management System</h2>
+                            <p>
+                                A web-based application developed to allow users
+                                to submit, manage, and track complaints.
+                            </p>
 
-                        <h3>Testing Activities</h3>
+                            <h3>Key Features</h3>
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i><span>User registration and authentication.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Complaint submission and tracking.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Admin dashboard and complaint management.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Complaint status updates and email notifications.</span></li>
+                                <li><i class="fa-solid fa-check"></i><span>Email OTP-based password reset functionality.</span></li>
+                            </ul>
 
-                        <ul class="project-points">
-                            <li><i class="fa-solid fa-check"></i><span>Tested GET requests to retrieve data.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Tested POST requests to create records.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Tested PUT requests to update existing records.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Tested DELETE requests to remove records.</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Verified API responses and status codes.</span></li>
-                        </ul>
+                            <div class="tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>PHPMailer</span>
+                            </div>
 
-                        <div class="tools">
-                            <span>API Testing</span>
-                            <span>Postman</span>
-                            <span>REST API</span>
-                        </div>
-                    </article>
+                            <a class="project-link"
+                                href="https://github.com/GrishmaThapa1/complaint_management_system"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-github"></i>
+                                View Source Code
+                            </a>
+                        </article>
 
-                </div>
+                    </div>
+                </section>
+
             </div>
         </section>
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-container">
             <a href="myproject.html" class="footer-logo">
-                <i class="fa-solid fa-shield-halved"></i>
+                <i class="fa-solid fa-shield-halved" style="color: #66a5ff;"></i>
                 QA Portfolio
             </a>
 
-            <p>Ensuring quality, one test at a time.</p>
+            <p style="margin-top: 8px; color: #c1cde0; font-size: 14px;">
+                Ensuring quality, one test at a time.
+            </p>
+
             <div class="footer-divider"></div>
 
-            <span class="copyright">
+            <span style="color: #aebbd0; font-size: 12px;">
                 &copy; QA Portfolio. All rights reserved.
             </span>
         </div>
     </footer>
 
     <script>
+        // Mobile Menu
         const menuToggle = document.getElementById("menu-toggle");
         const mobileMenu = document.getElementById("mobile-menu");
         const menuOverlay = document.getElementById("menu-overlay");
         const menuClose = document.getElementById("menu-close");
-        const mobileLinks = document.querySelectorAll(".mobile-nav-links a");
 
         function openMenu() {
             mobileMenu.classList.add("open");
@@ -779,8 +771,26 @@
             }
         });
 
-        mobileLinks.forEach((link) => {
+        document.querySelectorAll(".mobile-nav-links a").forEach((link) => {
             link.addEventListener("click", () => closeMenu(false));
+        });
+
+        // Show More / Show Less Projects
+        const showMoreBtn = document.getElementById("show-more-btn");
+        const hiddenProjects = document.querySelectorAll(".hidden-project");
+
+        showMoreBtn.addEventListener("click", () => {
+            const isExpanded = showMoreBtn.getAttribute("aria-expanded") === "true";
+
+            hiddenProjects.forEach((project) => {
+                project.classList.toggle("hidden-project", isExpanded);
+            });
+
+            showMoreBtn.setAttribute("aria-expanded", String(!isExpanded));
+
+            showMoreBtn.innerHTML = isExpanded
+                ? 'Show More Projects <i class="fa-solid fa-chevron-down"></i>'
+                : 'Show Less Projects <i class="fa-solid fa-chevron-up"></i>';
         });
     </script>
 

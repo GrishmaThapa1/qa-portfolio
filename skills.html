@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore my software QA and testing skills, including manual testing, API testing, Playwright, and JavaScript.">
+    <meta name="description" content="Explore my software QA skills, including manual testing, API testing, Playwright, Jira, Postman, JavaScript, and web technologies.">
     <title>Skills | Software QA Tester</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -234,7 +234,7 @@
 
         .section-heading {
             max-width: 100%;
-            margin: 0 auto 52px;
+            margin: 0 auto 55px;
             text-align: center;
         }
 
@@ -244,7 +244,6 @@
             font-size: clamp(28px, 3.5vw, 42px);
             line-height: 1.25;
             letter-spacing: -1.2px;
-            white-space: nowrap;
         }
 
         .section-heading h1 span {
@@ -255,6 +254,34 @@
             color: #687890;
             font-size: 15px;
             line-height: 1.8;
+        }
+
+        /* Skill Categories */
+
+        .skill-category {
+            margin-bottom: 48px;
+        }
+
+        .skill-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-title {
+            margin-bottom: 22px;
+            color: #253956;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .category-title::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            margin: 9px auto 0;
+            border-radius: 5px;
+            background: #2477e8;
         }
 
         /* Skill Cards */
@@ -309,7 +336,7 @@
             color: #fff;
         }
 
-        .skill-card h2 {
+        .skill-card h3 {
             color: #253956;
             font-size: 15px;
             font-weight: 700;
@@ -399,7 +426,7 @@
             }
 
             .section-heading {
-                margin-bottom: 35px;
+                margin-bottom: 40px;
             }
 
             .section-heading h1 {
@@ -409,6 +436,15 @@
 
             .section-heading p {
                 font-size: 14px;
+            }
+
+            .category-title {
+                font-size: 18px;
+                margin-bottom: 18px;
+            }
+
+            .skill-category {
+                margin-bottom: 38px;
             }
 
             .skills-grid {
@@ -470,7 +506,7 @@
                 letter-spacing: -0.7px;
             }
 
-            .skill-card h2 {
+            .skill-card h3 {
                 font-size: 14px;
             }
         }
@@ -562,103 +598,178 @@
                     <h1>The Skills Behind <span>Quality Software</span></h1>
 
                     <p>
-                        I am continuously building my skills through hands-on projects, practical testing exercises, and learning test automation with Playwright and JavaScript.
+                        My skills cover software testing, test automation,
+                        API testing, and web technologies, developed through
+                        practical exercises, academic projects, and continuous learning.
                     </p>
                 </div>
 
-                <div class="skills-grid">
+                <!-- QA Fundamentals -->
+                <div class="skill-category">
+                    <h2 class="category-title">QA Fundamentals</h2>
 
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-arrows-rotate"></i>
-                        </div>
-                        <div>
-                            <h2>SDLC & STLC</h2>
-                            <p>Software development and testing life cycles</p>
-                        </div>
-                    </article>
+                    <div class="skills-grid">
 
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </div>
-                        <div>
-                            <h2>Manual Testing</h2>
-                            <p>Checking software functionality manually</p>
-                        </div>
-                    </article>
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </div>
+                            <div>
+                                <h3>SDLC & STLC</h3>
+                                <p>Understanding software development and testing life cycles</p>
+                            </div>
+                        </article>
 
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <div>
-                            <h2>API Testing</h2>
-                            <p>Testing APIs using Postman</p>
-                        </div>
-                    </article>
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <div>
+                                <h3>Manual Testing</h3>
+                                <p>Functional, regression, negative, and end-to-end testing</p>
+                            </div>
+                        </article>
 
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-                        <div>
-                            <h2>Test Case Writing</h2>
-                            <p>Preparing test scenarios and test cases</p>
-                        </div>
-                    </article>
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div>
+                                <h3>Test Case Design</h3>
+                                <p>Creating test scenarios and test cases for application features</p>
+                            </div>
+                        </article>
 
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-bug"></i>
-                        </div>
-                        <div>
-                            <h2>Bug Reporting</h2>
-                            <p>Documenting and reporting defects</p>
-                        </div>
-                    </article>
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-bug"></i>
+                            </div>
+                            <div>
+                                <h3>Bug Reporting</h3>
+                                <p>Identifying, documenting, and reporting software defects</p>
+                            </div>
+                        </article>
 
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-list"></i>
-                        </div>
-                        <div>
-                            <h2>Jira</h2>
-                            <p>Issue and defect tracking</p>
-                        </div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-brands fa-git-alt"></i>
-                        </div>
-                        <div>
-                            <h2>Git</h2>
-                            <p>Version control fundamentals</p>
-                        </div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-solid fa-robot"></i>
-                        </div>
-                        <div>
-                            <h2>Playwright</h2>
-                            <p>Browser automation testing</p>
-                        </div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fa-brands fa-js"></i>
-                        </div>
-                        <div>
-                            <h2>JavaScript</h2>
-                            <p>Programming fundamentals for testing</p>
-                        </div>
-                    </article>
-
+                    </div>
                 </div>
+
+                <!-- QA Tools and Automation -->
+                <div class="skill-category">
+                    <h2 class="category-title">QA Tools & Automation</h2>
+
+                    <div class="skills-grid">
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h3>API Testing</h3>
+                                <p>Validating API requests, responses, and status codes</p>
+                            </div>
+                        </article>
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <h3>Postman</h3>
+                                <p>Sending API requests and validating response data</p>
+                            </div>
+                        </article>
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-list"></i>
+                            </div>
+                            <div>
+                                <h3>Jira</h3>
+                                <p>Tracking defects and managing testing-related issues</p>
+                            </div>
+                        </article>
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3>Playwright</h3>
+                                <p>Automating browser interactions and testing application workflows</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Programming and Version Control -->
+                <div class="skill-category">
+                    <h2 class="category-title">Programming & Version Control</h2>
+
+                    <div class="skills-grid">
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+                            <div>
+                                <h3>JavaScript</h3>
+                                <p>Writing scripts and working with application logic</p>
+                            </div>
+                        </article>
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-git-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Git</h3>
+                                <p>Managing code changes, commits, and branches</p>
+                            </div>
+                        </article>
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div>
+                                <h3>GitHub</h3>
+                                <p>Managing repositories and collaborating on code</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="skill-category">
+                    <h2 class="category-title">Web Technologies</h2>
+
+                    <div class="skills-grid">
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-html5"></i>
+                            </div>
+                            <div>
+                                <h3>HTML & CSS</h3>
+                                <p>Building and styling responsive web pages</p>
+                            </div>
+                        </article>
+
+                        <article class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-php"></i>
+                            </div>
+                            <div>
+                                <h3>PHP</h3>
+                                <p>Developing server-side functionality for web applications</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
             </div>
         </section>
     </main>
@@ -681,6 +792,7 @@
         </div>
     </footer>
 
+    <!-- Mobile Menu JavaScript -->
     <script>
         const menuToggle = document.getElementById("menu-toggle");
         const mobileMenu = document.getElementById("mobile-menu");
